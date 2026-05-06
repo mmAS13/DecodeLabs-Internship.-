@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aag Pizza – Hyderabad Ka Apna Pizza</title>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange:  #E85D04;
+    --deep:    #9D0208;
+    --dark:    #120A02;
+    --smoke:   #1E1108;
+    --cream:   #F4E9D8;
+    --muted:   rgba(244,233,216,0.55);
+    --gold:    #FFBA08;
+    --gutter:  24px;
+    --content: 1200px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ══════ HEADER */
+  header {
+    height: 80px;
+    width: 100vw;
+    background: var(--smoke);
+    border-bottom: 2px solid var(--orange);
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+  }
+
+  .logo-container { display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    text-decoration: none;
+   }
+
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: var(--orange);
+    display: grid; place-items: center;
+    font-size: 22px;
+    clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  }
+  .logo-text { font-family: 'Teko', sans-serif; font-size: 30px; letter-spacing: 3px; color: var(--cream); line-height: 1; }
+  .logo-text span { color: var(--orange); }
+
+  nav { margin-left: auto; display: flex; align-items: center; gap: 32px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; transition: color .2s; }
+  nav a:hover { color: var(--orange); }
+  nav a.nav-cta { background: var(--orange); color: #fff; padding: 9px 22px; border-radius: 3px; }
+  nav a.nav-cta:hover { background: var(--deep); color: #fff; }
+
+  /* ══════ HERO */
+  .hero-wrap { width: 100%; background: var(--smoke); position: relative; overflow: hidden; }
+  .hero-wrap::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 55% 70% at 65% 60%, rgba(232,93,4,.22) 0%, transparent 65%),
+      radial-gradient(ellipse 35% 50% at 15% 40%, rgba(157,2,8,.18) 0%, transparent 60%);
+  }
+  .hero-wrap::after {
+    content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 55px;
+    background: var(--dark);
+    clip-path: polygon(0 55px,4% 18px,9% 50px,16% 8px,24% 46px,32% 12px,41% 52px,50% 6px,59% 48px,68% 16px,77% 52px,86% 10px,93% 44px,100% 22px,100% 55px);
+  }
+
+  .hero-container { max-width: var(--content); margin: 0 auto; padding: 120px 24px; position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 22px;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 36px; height: 2px; background: var(--gold); }
+
+  .hero-container h1 {
+    font-family: 'Teko', sans-serif;
+    font-size: clamp(68px, 9vw, 120px);
+    line-height: .88; font-weight: 700; letter-spacing: 2px;
+    color: var(--cream); max-width: 700px;
+  }
+  .hero-container h1 .fire { color: var(--orange); }
+
+  .hero-desc {
+    font-family: 'Lora', serif; font-style: italic; font-size: 19px;
+    color: var(--muted); margin-top: 24px; max-width: 460px; line-height: 1.65;
+  }
+
+  .hero-cta {
+    display: inline-block; margin-top: 44px; padding: 15px 42px;
+    background: var(--orange); color: #fff;
+    font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+    border: 2px solid var(--orange); transition: background .25s, color .25s;
+    clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  }
+  .hero-cta:hover { background: transparent; color: var(--orange); }
+
+  .hero-bg-text {
+    position: absolute; right: -10px; top: 50%; transform: translateY(-50%);
+    font-family: 'Teko', sans-serif; font-size: 260px; font-weight: 700;
+    color: rgba(232,93,4,.06); letter-spacing: -10px; user-select: none; white-space: nowrap;
+  }
+
+  /* ══════ CONTENT GRID */
+  .grid-section { padding: 80px 0 100px; background: var(--dark); }
+
+  .section-head { max-width: var(--content); margin: 0 auto 44px; padding: 0 24px; display: flex; align-items: center; gap: 18px; }
+  .section-head h2 { font-family: 'Teko', sans-serif; font-size: 46px; letter-spacing: 2px; font-weight: 600; white-space: nowrap; }
+  .section-head h2 span { color: var(--orange); }
+  .section-head .rule { flex: 1; height: 1px; background: linear-gradient(to right, rgba(232,93,4,.5), transparent); }
+
+  .hent-coloes {
+    max-width: var(--content); margin: 0 auto; padding: 0 24px;
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    gap: var(--gutter); row-gap: 60px;
+  }
+
+  .card {
+    background: var(--smoke); border: 1px solid rgba(232,93,4,.12); border-radius: 4px;
+    overflow: hidden; transition: transform .3s, border-color .3s, box-shadow .3s; position: relative;
+  }
+  .card:hover { transform: translateY(-7px); border-color: var(--orange); box-shadow: 0 16px 48px rgba(232,93,4,.18); }
+
+  .card-img {
+    width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+    font-size: 62px; background: linear-gradient(135deg, #1E1108 0%, #2E1A08 100%);
+  }
+
+  .badge {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--gold); color: var(--dark);
+    font-size: 9px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+    padding: 4px 9px; border-radius: 2px; z-index: 2;
+  }
+
+  .card-body { padding: 16px 18px 20px; }
+  .card-cat { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); font-weight: 700; margin-bottom: 7px; }
+  .card-title { font-family: 'Lora', serif; font-size: 17px; font-weight: 600; color: var(--cream); margin-bottom: 7px; line-height: 1.3; }
+  .card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-bottom: 13px; }
+  .card-price { font-family: 'Teko', sans-serif; font-size: 24px; letter-spacing: 1px; color: var(--orange); }
+
+  .span-2 { grid-column: span 2; }
+
+  /* ══════ FOOTER */
+  footer {
+    height: 400px; width: 100%;
+    background: var(--smoke); border-top: 2px solid rgba(232,93,4,.3);
+    position: relative; overflow: hidden; display: flex; align-items: center;
+  }
+  footer::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 110%, rgba(232,93,4,.12) 0%, transparent 70%);
+  }
+
+  .footer-inner {
+    max-width: var(--content); margin: 0 auto; padding: 0 24px; width: 100%;
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px; position: relative; z-index: 1;
+  }
+
+  .f-brand .f-logo { font-family: 'Teko', sans-serif; font-size: 44px; letter-spacing: 3px; color: var(--cream); line-height: 1; margin-bottom: 14px; }
+  .f-brand .f-logo span { color: var(--orange); }
+  .f-brand p { font-size: 13px; color: var(--muted); line-height: 1.75; max-width: 210px; }
+
+  .f-col h4 { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 18px; }
+  .f-col ul { list-style: none; }
+  .f-col ul li { margin-bottom: 11px; }
+  .f-col ul li a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color .2s; }
+  .f-col ul li a:hover { color: var(--orange); }
+  .f-col address { font-style: normal; font-size: 13.5px; color: var(--muted); line-height: 1.85; }
+  .f-col address strong { color: var(--cream); display: block; }
+
+  .footer-bottom {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 44px;
+    border-top: 1px solid rgba(244,233,216,.06);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .footer-bottom p { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(244,233,216,.2); }
+
+  /* ══════ ANIMATIONS */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+  .hero-eyebrow { animation: fadeUp .55s ease both; }
+  .hero-container h1 { animation: fadeUp .6s .1s ease both; }
+  .hero-desc { animation: fadeUp .6s .2s ease both; }
+  .hero-cta  { animation: fadeUp .6s .3s ease both; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo-container">
+    <div class="logo-icon">🔥</div>
+    <div class="logo-text">AAG<span>PIZZA</span></div>
+  </a>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#">About</a>
+    <a href="#">Links</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero-container">
+    <div class="hero-eyebrow">Hyderabad Ka Apna Pizza</div>
+    <h1>Real Fire.<br>Real <span class="fire">Flavor.</span><br>Real Good.</h1>
+    <p class="hero-desc">Stone-fired pizzas made fresh every day — the kind of taste that keeps you coming back.</p>
+    <a href="#menu" class="hero-cta">See Our Menu</a>
+    <div class="hero-bg-text">AAG</div>
+  </div>
+</div>
+
+<!-- CONTENT GRID -->
+<div class="grid-section" id="menu">
+  <div class="section-head">
+    <h2>Our <span>Menu</span></h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="hent-coloes">
+
+    <!-- Row 1 -->
+    <div class="card span-2">
+      <div class="card-img"><img class="card-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt=""></div>
+      <div class="card-body">
+        <div class="card-cat">Classic</div>
+        <div class="card-title">Margherita Special</div>
+        <div class="card-desc">Fresh tomato base, mozzarella, basil leaves, olive oil drizzle.</div>
+        <div class="card-price">Rs 1,200</div>
+      </div>
+    </div>
+
+    <div class="card span-2">
+      <div class="badge">Best Seller</div>
+      <div class="card-img"><img class="card-img" src="pizza1.avif" alt=""></div>
+      <div class="card-body">
+        <div class="card-cat">Spicy</div>
+        <div class="card-title">Lahori Masala Pizza</div>
+        <div class="card-desc">Spicy minced beef, green chilli, desi seasoning, cheddar blend.</div>
+        <div class="card-price">Rs 1,600</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img"><img class="card-img" src="pizza2.avif" alt=""></div>
+      <div class="card-body">
+        <div class="card-cat">Cheese</div>
+        <div class="card-title">Double Cheese</div>
+        <div class="card-desc">Mozzarella & cheddar, creamy white sauce.</div>
+        <div class="card-price">Rs 1,400</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img"><img class="card-img" src="pizza3.avif" alt=""></div>
+      <div class="card-body">
+        <div class="card-cat">Meat</div>
+        <div class="card-title">BBQ Beef</div>
+        <div class="card-desc">Smoky BBQ sauce, beef strips, caramelised onion.</div>
+        <div class="card-price">Rs 1,550</div>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="card">
+      <div class="card-img"><img class="card-img" src="pizaa4.avif" alt=""></div>
+      <div class="card-body">
+        <div class="card-cat">Chicken</div>
+        <div class="card-title">Tikka Chicken</div>
+        <div class="card-desc">Marinated tikka chicken, bell peppers, red onion.</div>
+        <div class="card-price">Rs 1,500</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img"><img class="card-img" src="pizza5.avif" alt=""></div>
+      <div class="card-body">
+        <div class="card-cat">Veggie</div>
+        <div class="card-title">Garden Fresh</div>
+        <div class="card-desc">Mushroom, corn, capsicum, tomato, pesto base.</div>
+        <div class="card-price">Rs 1,150</div>
+      </div>
+    </div>
+
+    <div class="card span-2">
+      <div class="badge">New</div>
+      <div class="card-img"><img class="card-img" src="pizza6.avif" alt=""></div>
+      <div class="card-body">
+        <div class="card-cat">Signature</div>
+        <div class="card-title">Aag Special — The Fire Pizza</div>
+        <div class="card-desc">Beef seekh, jalapeños, ghost pepper sauce, smoked cheese — handle with respect.</div>
+        <div class="card-price">Rs 1,850</div>
+      </div>
+    </div>
+
+    <div class="card span-2">
+      <div class="card-img"><img class="card-img" src="pizza7.avif" alt=""></div>
+      <div class="card-body">
+        <div class="card-cat">Meat Lovers</div>
+        <div class="card-title">Full House</div>
+        <div class="card-desc">Chicken, beef, sausage, double cheese — the works, no compromise.</div>
+        <div class="card-price">Rs 1,900</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="f-brand">
+      <div class="f-logo">AAG<span>PIZZA</span></div>
+      <p>Hyderabad ka apna stone-fired pizza — fresh, hot, and always worth the wait.</p>
+    </div>
+    <div class="f-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Our Menu</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Gallery</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Links</h4>
+      <ul>
+        <li><a href="#">Order Online</a></li>
+        <li><a href="#">Book a Table</a></li>
+        <li><a href="#">Catering</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Contact</h4>
+      <address>
+        <strong>Address</strong>
+        Plot 7, Saddar Road<br>Hyderabad, Sindh<br><br>
+        <strong>Phone</strong>0221-345-6789<br><br>
+        <strong>Hours</strong>Daily 12pm – 1am
+      </address>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Aag Pizza, Hyderabad — All rights reserved</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Papyrus — Book Store Pakistan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --ink: #1A1208;
+    --espresso: #3D2B1F;
+    --caramel: #C4813A;
+    --gold: #E8A83E;
+    --sage: #6B7F5E;
+    --dusty-rose: #C4827A;
+    --slate: #8B8680;
+    --border: rgba(61,43,31,0.12);
+    --shadow: 0 8px 32px rgba(61,43,31,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--espresso);
+    letter-spacing: 0.02em;
+  }
+  .logo span { color: var(--caramel); font-style: italic; }
+
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--slate);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .nav-links a:hover { color: var(--espresso); }
+  .nav-links a.active { color: var(--caramel); font-weight: 500; }
+
+  .nav-cart {
+    background: var(--espresso);
+    color: var(--cream);
+    border: none;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-cart:hover { background: var(--caramel); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px 4px;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--espresso);
+    border-radius: 2px;
+  }
+
+  /* ── POPOVER MOBILE MENU (No JS) ── */
+  #mobileMenu {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    border: none;
+    width: 100%;
+    box-shadow: 0 8px 24px rgba(61,43,31,0.1);
+  }
+  #mobileMenu::backdrop {
+    background: rgba(26,18,8,0.35);
+  }
+  #mobileMenu a {
+    font-size: 15px;
+    color: var(--slate);
+    text-decoration: none;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    display: block;
+  }
+  #mobileMenu a:hover { color: var(--espresso); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--espresso);
+    padding: 4rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(196,129,58,0.15);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(232,168,62,0.08);
+  }
+  .hero-text { max-width: 520px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(196,129,58,0.25);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 1.25rem;
+    border: 1px solid rgba(232,168,62,0.3);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.2;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero p { font-size: 15px; color: rgba(250,247,242,0.65); line-height: 1.7; margin-bottom: 2rem; max-width: 420px; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--caramel);
+    color: white;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(250,247,242,0.3);
+    padding: 12px 26px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--cream); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label { font-size: 12px; color: rgba(250,247,242,0.5); letter-spacing: 0.05em; }
+
+  /* ── BODY LAYOUT ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: calc(100vh - 64px - 280px);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--warm-white);
+    border-right: 1px solid var(--border);
+    padding: 1.75rem 1.25rem;
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+  .sidebar-section { margin-bottom: 2rem; }
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 0.75rem;
+    padding-left: 8px;
+  }
+  .sidebar ul { list-style: none; }
+  .sidebar li {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--slate);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2px;
+  }
+  .sidebar li:hover { background: var(--cream); color: var(--espresso); }
+  .sidebar li.active { background: rgba(196,129,58,0.1); color: var(--caramel); font-weight: 500; }
+  .sidebar li .count {
+    font-size: 11px;
+    background: var(--cream);
+    color: var(--slate);
+    padding: 1px 7px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+  .sidebar li.active .count { background: rgba(196,129,58,0.15); color: var(--caramel); border-color: transparent; }
+
+  .price-range { padding: 0 8px; }
+  .price-range input[type=range] {
+    width: 100%;
+    accent-color: var(--caramel);
+    margin: 8px 0;
+  }
+  .price-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--slate); }
+
+  /* ── MAIN CONTENT ── */
+  .main { padding: 1.75rem; background: var(--cream); }
+
+  .main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--espresso);
+  }
+  .main-subtitle { font-size: 13px; color: var(--slate); margin-top: 2px; }
+
+  .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    background: var(--warm-white);
+    color: var(--slate);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill:hover { border-color: var(--caramel); color: var(--caramel); }
+  .pill.active { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+
+  /* ── BOOK CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+  .card-cover {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    display: block;
+    background: var(--cream);
+  }
+  .card-cover-placeholder {
+    width: 100%;
+    aspect-ratio: 2/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    background: linear-gradient(135deg, #e8d5b0, #c4a06a);
+  }
+
+  .card-body {
+    padding: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 3px;
+  }
+  .card-genre {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--caramel);
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--espresso);
+    margin-top: 2px;
+  }
+  .card-author { font-size: 12px; color: var(--slate); margin-top: 2px; }
+  .card-rating { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+  .stars { color: var(--gold); font-size: 11px; letter-spacing: 1px; }
+  .rating-num { font-size: 11px; color: var(--slate); }
+
+  .card-footer {
+    padding: 0 0.9rem 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+  .price {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--espresso);
+  }
+  .price-old { font-size: 12px; color: var(--slate); text-decoration: line-through; margin-left: 4px; }
+  .add-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--espresso);
+    border: none;
+    color: var(--cream);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+    line-height: 1;
+  }
+  .add-btn:hover { background: var(--caramel); transform: scale(1.1); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--espresso);
+    color: rgba(250,247,242,0.7);
+    padding: 2.5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .footer-brand { display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--cream);
+  }
+  .footer-logo span { color: var(--gold); font-style: italic; }
+  .footer-desc { font-size: 13px; line-height: 1.6; color: rgba(250,247,242,0.5); }
+  .footer-col h4 { font-size: 13px; font-weight: 500; color: var(--cream); margin-bottom: 1rem; letter-spacing: 0.05em; }
+  .footer-col a { display: block; font-size: 13px; color: rgba(250,247,242,0.5); text-decoration: none; margin-bottom: 0.5rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    background: rgba(0,0,0,0.2);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(250,247,242,0.35);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links, .nav-cart { display: none; }
+    .hamburger { display: flex; }
+    .hero { flex-direction: column; padding: 3rem 1.5rem; }
+    .hero-stats { gap: 1.5rem; }
+    .layout { grid-template-columns: 1fr; }
+    .sidebar {
+      position: static;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem;
+    }
+    .sidebar-section:not(:first-child) { display: none; }
+    .sidebar ul { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sidebar li { border: 1px solid var(--border); border-radius: 50px; padding: 5px 12px; background: var(--warm-white); }
+    .sidebar li:hover { background: var(--cream); }
+    .sidebar li.active { background: rgba(196,129,58,0.1); }
+    footer { grid-template-columns: 1fr; gap: 1.5rem; }
+    .cards-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 1.8rem; }
+    .main { padding: 1.25rem; }
+    .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 0.875rem; }
+    .main-header { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card { animation: fadeUp 0.4s ease both; }
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.1s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.2s; }
+  .card:nth-child(5) { animation-delay: 0.25s; }
+  .card:nth-child(6) { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">Papy<span>rus</span></div>
+  <div class="nav-links">
+    <a href="#" class="active">Home</a>
+    <a href="#">Browse</a>
+    <a href="#">Bestsellers</a>
+    <a href="#">New Arrivals</a>
+    <a href="#">About</a>
+  </div>
+  <button class="nav-cart">&#128722; Cart (0)</button>
+  <button class="hamburger" popovertarget="mobileMenu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU — Popover API, No JS Required -->
+<div id="mobileMenu" popover>
+  <a href="#">Home</a>
+  <a href="#">Browse</a>
+  <a href="#">Bestsellers</a>
+  <a href="#">New Arrivals</a>
+  <a href="#">About</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">&#9733; Curated Collection 2026</div>
+    <h1>Every Book is a<br><em>New Adventure</em></h1>
+    <p>Fast delivery across Pakistan. From timeless classics to modern bestsellers — your perfect read is right here.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Browse Collection</button>
+      <button class="btn-secondary">View Bestsellers</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">12K+</span>
+      <span class="stat-label">Books</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">480+</span>
+      <span class="stat-label">Authors</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">98%</span>
+      <span class="stat-label">Happy Readers</span>
+    </div>
+  </div>
+</section>
+
+<!-- BODY: SIDEBAR + MAIN -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Categories</div>
+      <ul>
+        <li class="active">All Books <span class="count">124</span></li>
+        <li>Fiction <span class="count">38</span></li>
+        <li>Science <span class="count">22</span></li>
+        <li>History <span class="count">19</span></li>
+        <li>Technology <span class="count">17</span></li>
+        <li>Self-Help <span class="count">14</span></li>
+        <li>Biography <span class="count">11</span></li>
+        <li>Philosophy <span class="count">9</span></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Price Range</div>
+      <div class="price-range">
+        <input type="range" min="0" max="5000" value="3000" step="100" id="priceRange" oninput="document.getElementById('priceVal').textContent='Rs. '+this.value">
+        <div class="price-labels"><span>Rs. 0</span><span id="priceVal">Rs. 3,000</span></div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Rating</div>
+      <ul>
+        <li>&#9733;&#9733;&#9733;&#9733;&#9733; &amp; up</li>
+        <li>&#9733;&#9733;&#9733;&#9733; &amp; up</li>
+        <li>&#9733;&#9733;&#9733; &amp; up</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="main-header">
+      <div>
+        <div class="main-title">Featured Books</div>
+        <div class="main-subtitle">Showing 6 of 124 results</div>
+      </div>
+      <div class="filter-pills">
+        <span class="pill active">All</span>
+        <span class="pill">New</span>
+        <span class="pill">Trending</span>
+        <span class="pill">Under Rs.2000</span>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- Card 1 -->
+      <div class="card">
+        <img class="card-cover" src="https://covers.openlibrary.org/b/id/8739161-L.jpg" alt="The Great Gatsby" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="card-cover-placeholder" style="display:none">&#128218;</div>
+        <div class="card-body">
+          <span class="card-genre">Classic</span>
+          <div class="card-title">The Great Gatsby</div>
+          <div class="card-author">F. Scott Fitzgerald</div>
+          <div class="card-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rating-num">4.8</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div><span class="price">Rs. 1,299</span><span class="price-old">Rs. 1,800</span></div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <img class="card-cover" src="https://covers.openlibrary.org/b/id/8739165-L.jpg" alt="1984" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="card-cover-placeholder" style="display:none">&#128215;</div>
+        <div class="card-body">
+          <span class="card-genre">Dystopia</span>
+          <div class="card-title">1984</div>
+          <div class="card-author">George Orwell</div>
+          <div class="card-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rating-num">4.9</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div><span class="price">Rs. 1,150</span></div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <img class="card-cover" src="https://covers.openlibrary.org/b/id/9255566-L.jpg" alt="A Brief History of Time" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="card-cover-placeholder" style="display:none">&#128302;</div>
+        <div class="card-body">
+          <span class="card-genre">Science</span>
+          <div class="card-title">A Brief History of Time</div>
+          <div class="card-author">Stephen Hawking</div>
+          <div class="card-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rating-num">4.7</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div><span class="price">Rs. 1,499</span><span class="price-old">Rs. 2,200</span></div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card">
+        <img class="card-cover" src="https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg" alt="Sapiens" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="card-cover-placeholder" style="display:none">&#127758;</div>
+        <div class="card-body">
+          <span class="card-genre">History</span>
+          <div class="card-title">Sapiens</div>
+          <div class="card-author">Yuval Noah Harari</div>
+          <div class="card-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rating-num">4.8</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div><span class="price">Rs. 1,599</span></div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card">
+        <img class="card-cover" src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg" alt="Atomic Habits" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="card-cover-placeholder" style="display:none">&#9889;</div>
+        <div class="card-body">
+          <span class="card-genre">Self-Help</span>
+          <div class="card-title">Atomic Habits</div>
+          <div class="card-author">James Clear</div>
+          <div class="card-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rating-num">4.9</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div><span class="price">Rs. 1,350</span><span class="price-old">Rs. 2,000</span></div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="card">
+        <img class="card-cover" src="https://covers.openlibrary.org/b/isbn/9780804139021-L.jpg" alt="Zero to One" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="card-cover-placeholder" style="display:none">&#128640;</div>
+        <div class="card-body">
+          <span class="card-genre">Business</span>
+          <div class="card-title">Zero to One</div>
+          <div class="card-author">Peter Thiel</div>
+          <div class="card-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9654;</span>
+            <span class="rating-num">4.6</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div><span class="price">Rs. 1,699</span></div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-logo">Papy<span>rus</span></div>
+    <p class="footer-desc">Pakistan's finest online book store — every great read, delivered to your door.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Shop</h4>
+    <a href="#">All Books</a>
+    <a href="#">Bestsellers</a>
+    <a href="#">New Arrivals</a>
+    <a href="#">Gift Cards</a>
+  </div>
+  <div class="footer-col">
+    <h4>Help</h4>
+    <a href="#">FAQ</a>
+    <a href="#">Shipping</a>
+    <a href="#">Returns</a>
+    <a href="#">Contact Us</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 Papyrus Book Store. All rights reserved.</span>
+  <span>Made with &#9829; for book lovers — Pakistan</span>
+</div>
+
+
+</body>
+</html>
